@@ -75,6 +75,15 @@ jobs:
       - name: Build assets
         run: python .github/scripts/build-assets.py
 
+      # Public streak services only see public activity. This reads the
+      # contribution calendar with the owner's own token, so work done in
+      # private repositories and organizations is counted too.
+      - name: Build contribution card
+        env:
+          GITHUB_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: python .github/scripts/build-activity.py
+
       - name: Commit if changed
         run: |
           if [ -n "$(git status --porcelain assets)" ]; then

@@ -13,7 +13,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark.svg">
-  <img src="./assets/metrics-light.svg" width="100%" alt="6 systems built · 6 languages · 4 database engines · 102 automated tests · 18 database schemas">
+  <img src="./assets/metrics-light.svg" width="100%" alt="12 systems built · 6 languages · 4 database engines · 102 automated tests · 18 database schemas">
 </picture>
 
 <picture>
@@ -56,9 +56,12 @@ count those private contributions.
 |:--|:--|:--|:--|
 | **Finance** · credit union | FINTEC core system | Database design, backend, Angular frontend, double‑entry accounting, audit, deployment | Java 25 · Spring Boot · Angular · SQL Server |
 | **Human resources** · educational institute | mi_rrhh platform | 11 modules, field‑level encryption, 8 roles, real‑time notifications, CI and 102 tests | Python · Django · SQL Server · Redis · Nginx |
+| **Sales / CRM** · educational institute | Mi‑Monitoreo panel | Kommo CRM integration, commercial protocol metrics, six roles, PDF reports, single‑deployment setup | Django · DRF · React · TypeScript · SQL Server |
 | **Education** · institute | Intec academic platform | Role‑based dashboards, legacy SQL Server integration, document generation, data migration | Django · React · PHP · PostgreSQL · Docker |
 | **Retail** · sales and inventory | HuecoUIO | Inventory, orders, invoicing with VAT and reporting (team project, Universidad UTE) | Laravel · Vue · Inertia · MySQL |
 | **Hospitality** · hotel | Hotel Oasis | Public site and staff back office on a custom MVC structure | PHP · Tailwind · MySQL |
+| **Finance** · savings association | Crisol | Members, loans, receipts and board/treasury/accounting areas | PHP · MySQL · Bootstrap |
+| **Automation** · internal tooling | Extractors, robots and migrations | Contact extraction, form robots and database migrations that replace manual work | Python · Playwright · SQLAlchemy |
 | **Infrastructure** · own | Self‑hosted AI and servers | Windows Server 2022 on Hetzner, Cloudflare Tunnel, private LLM API | Ollama · DeepSeek · Cloudflare · Docker |
 
 <div align="center">
@@ -129,6 +132,45 @@ flowchart LR
   T --> J[Journal entry<br/>debit = credit]
   T --> L[Audit log]
   B --> D[(SQL Server<br/>18 schemas)]
+```
+
+</details>
+
+---
+
+#### Mi‑Monitoreo — Sales monitoring panel with live CRM integration
+Control panel for an educational institute: commercial performance, lead tracking, advisor
+accountability and reporting, built on top of the Kommo CRM and four SQL Server databases.
+
+![Django](https://img.shields.io/badge/Django_5.2-092E20?style=flat-square&logo=django&logoColor=white)
+![DRF](https://img.shields.io/badge/DRF-A30000?style=flat-square&logo=django&logoColor=white)
+![React](https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite_6-646CFF?style=flat-square&logo=vite&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square)
+![JWT](https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)
+![Kommo](https://img.shields.io/badge/Kommo_CRM-2E6BE6?style=flat-square)
+
+- **One deployment, not two.** Vite compiles to static files that Django serves next to the API through WhiteNoise — a single process to run in production.
+- **Real CRM data.** Leads, advisors, programmes and stage transitions are imported from Kommo over HTTP/2 with pooled connections, timeouts and exponential backoff, then queried from SQL Server.
+- **Incremental and idempotent.** The first import covers a 90‑day window; later ones use a watermark with one hour of overlap and deduplicate by event id. A failed query is reported as an error — never replaced with sample data.
+- **Access control.** Six roles with per‑action permissions, JWT sessions, rate limiting, account recovery through signed links that expire in one hour, and institutional databases opened read‑only.
+- **Operations.** PDF reports, a demo mode for presentations, and a single `npm run dev` that starts Django and Vite together with automatic port selection.
+
+<details>
+<summary><b>Architecture</b></summary>
+<br>
+
+```mermaid
+flowchart LR
+  U([Direction · Advisors · Admin]) --> R[React 18 + Vite<br/>TypeScript]
+  R -->|JWT REST| DJ[Django 5.2 + DRF]
+  DJ -->|HTTP/2 · retry + backoff| K[(Kommo CRM API)]
+  K -->|incremental sync<br/>dedup by event id| DJ
+  DJ --> A[(App DB<br/>SQL Server)]
+  DJ -.read only.-> I1[(Academic DB)]
+  DJ -.read only.-> I2[(Institutional DBs)]
+  DJ --> P[PDF reports]
 ```
 
 </details>
@@ -275,6 +317,80 @@ Built on a custom MVC structure: own router, controllers, views and reusable par
 
 ---
 
+---
+
+#### WhatsApp Contact Extractor — reading an IndexedDB nobody documents
+Pulls your own WhatsApp Web contact list straight out of the browser database and writes a CSV
+ready to import into Google Contacts. No browser console, no scrolling, no third‑party library.
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![No dependencies](https://img.shields.io/badge/Zero_dependencies-0071E3?style=flat-square)
+![LevelDB](https://img.shields.io/badge/LevelDB-FFCA28?style=flat-square&logo=databricks&logoColor=black)
+![Snappy](https://img.shields.io/badge/Snappy-4D6BFE?style=flat-square)
+
+- **Built from scratch:** a LevelDB reader (SSTable `.ldb` files and the write‑ahead log) and a Snappy decompressor written in pure Python, with no external packages.
+- **Decodes V8 serialization** to recover `phoneNumber`, `name`, `shortName`, `pushname` and the address‑book flag from every record of the `contact` object store.
+- **Produces three CSVs** — all contacts, saved agenda only, and a labelled set — in the exact column layout Google Contacts expects.
+- **Companion web tool** that converts a pasted WhatsApp list into the same CSV, runs offline from a single HTML file, with live counters and duplicate detection.
+
+<details>
+<summary><b>How it works</b></summary>
+<br>
+
+```mermaid
+flowchart LR
+  E[Browser profile<br/>IndexedDB LevelDB] --> L[Custom reader<br/>SSTable + WAL]
+  L --> S[Snappy decompress<br/>pure Python]
+  S --> V[V8 deserialization<br/>object store 'contact']
+  V --> F[Phone · name · pushname<br/>address-book flag]
+  F --> C[Google Contacts CSV]
+```
+
+</details>
+
+---
+
+#### Crisol — Savings and loan association management
+Full back office for a savings association: members, loans, income, receipts and reporting,
+split into four separate work areas by role.
+
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap_5-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
+![jQuery](https://img.shields.io/badge/jQuery-0769AD?style=flat-square&logo=jquery&logoColor=white)
+
+- **Four role areas** — administration, treasury, accounting and board — each with its own navigation and permitted operations.
+- **Members and loans:** registration, loan applications, instalments, income and printable receipts, with search across records.
+- **Safe by construction:** every query uses prepared statements, passwords can be reset through a recovery flow, and the system includes its own database backup section.
+
+---
+
+#### Rail ticketing system
+Ticket sales for train routes with customer self‑service and invoicing.
+
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square)
+![PDO](https://img.shields.io/badge/PDO-4479A1?style=flat-square)
+
+Customer login against SQL Server with hashed credentials, management of trains, tickets,
+ticket details and invoices, and a dashboard that ties the four together.
+
+---
+
+#### Automation toolkit — the boring parts, removed
+Three internal tools that replaced manual work for an institute.
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=flat-square&logo=sqlalchemy&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+
+| Tool | What it does |
+|:--|:--|
+| **Forms robot** | Fills a Microsoft Form from an Excel sheet with Playwright, matching each question by its text and falling back to `aria-label` and ARIA roles when the markup changes, and saving screenshots as evidence of every submission |
+| **Database migration** | Moves students and enrolment data between SQL Server instances and from SQL Server to PostgreSQL with SQLAlchemy, rejecting incomplete rows, reseeding identities and keeping the run repeatable |
+| **Scholarship import** | Loads scholarship records from spreadsheets into the academic database with validation on every field |
+
 #### Open source
 
 | Repository | What it does | Built with |
@@ -304,7 +420,7 @@ Tank combat game for Fortnite Creative, scripted in Verse (UEFN).
 
 ### GitHub Activity
 
-<p align="center"><sub>Totals include contributions to private repositories and organizations.</sub></p>
+<p align="center"><sub>Built from my own contribution calendar, so work in private repositories and organizations is counted too.</sub></p>
 
 <p align="center">
   <picture>
@@ -330,8 +446,8 @@ Tank combat game for Fortnite Creative, scripted in Verse (UEFN).
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=Apofis391&hide_border=true&background=00000000&ring=2997FF&fire=2997FF&currStreakNum=F5F5F7&sideNums=F5F5F7&currStreakLabel=F5F5F7&sideLabels=86868B&dates=86868B&stroke=3A3A3C">
-    <img src="https://streak-stats.demolab.com/?user=Apofis391&hide_border=true&background=00000000&ring=0071E3&fire=0071E3&currStreakNum=1D1D1F&sideNums=1D1D1F&currStreakLabel=1D1D1F&sideLabels=86868B&dates=86868B&stroke=D2D2D7" width="495" alt="GitHub contribution streak">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
+    <img src="./assets/activity-light.svg" width="100%" alt="Contribution calendar with total contributions, current streak and longest streak">
   </picture>
 </p>
 

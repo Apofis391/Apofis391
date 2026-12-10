@@ -230,7 +230,7 @@ def hero(t: dict) -> str:
 # metrics strip
 # --------------------------------------------------------------------------
 METRICS = [
-    ("6", "systems built", 0.60),
+    ("12", "systems built", 0.72),
     ("6", "languages", 0.60),
     ("4", "database engines", 0.40),
     ("102", "automated tests", 0.85),
