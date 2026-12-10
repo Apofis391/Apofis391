@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 150" width="1000" height="150"
+     role="img" aria-label="6 systems built, 6 languages, 4 database engines, 102 automated tests, 18 db schemas">
+  <title>6 systems built, 6 languages, 4 database engines, 102 automated tests, 18 db schemas</title>
+  <defs>
+    <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2997FF"/>
+      <stop offset="1" stop-color="#7D7AFF"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .rise { opacity: 0; transform: translateY(14px); animation: rise .8s cubic-bezier(.16,.84,.44,1) forwards; }
+    @keyframes rise { to { opacity: 1; transform: translateY(0) } }
+    .ring { stroke-dashoffset: 188.5; animation: fill 1.4s cubic-bezier(.16,.84,.44,1) forwards; }
+    @keyframes fill { to { stroke-dashoffset: var(--to) } }
+    @media (prefers-reduced-motion: reduce) {
+      .rise { animation: none; opacity: 1; transform: none }
+      .ring { animation: none; stroke-dashoffset: var(--to) }
+    }
+  </style>
+  
+    <g class="rise" style="animation-delay:0.00s">
+      <circle cx="100.0" cy="62" r="30.0" fill="none" stroke="#2C2F36" stroke-width="4"/>
+      <circle class="ring" cx="100.0" cy="62" r="30.0" fill="none" stroke="url(#rg)"
+              stroke-width="4" stroke-linecap="round"
+              transform="rotate(-90 100.0 62)"
+              style="stroke-dasharray:188.5;animation-delay:0.20s;--to:75.4"/>
+      <text x="100.0" y="69" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="22" font-weight="700" fill="#F5F5F7">6</text>
+      <text x="100.0" y="116" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="12" fill="#86868B" letter-spacing="0.2">systems built</text>
+    </g>
+    <g class="rise" style="animation-delay:0.12s">
+      <circle cx="300.0" cy="62" r="30.0" fill="none" stroke="#2C2F36" stroke-width="4"/>
+      <circle class="ring" cx="300.0" cy="62" r="30.0" fill="none" stroke="url(#rg)"
+              stroke-width="4" stroke-linecap="round"
+              transform="rotate(-90 300.0 62)"
+              style="stroke-dasharray:188.5;animation-delay:0.32s;--to:75.4"/>
+      <text x="300.0" y="69" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="22" font-weight="700" fill="#F5F5F7">6</text>
+      <text x="300.0" y="116" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="12" fill="#86868B" letter-spacing="0.2">languages</text>
+    </g>
+    <g class="rise" style="animation-delay:0.24s">
+      <circle cx="500.0" cy="62" r="30.0" fill="none" stroke="#2C2F36" stroke-width="4"/>
+      <circle class="ring" cx="500.0" cy="62" r="30.0" fill="none" stroke="url(#rg)"
+              stroke-width="4" stroke-linecap="round"
+              transform="rotate(-90 500.0 62)"
+              style="stroke-dasharray:188.5;animation-delay:0.44s;--to:113.1"/>
+      <text x="500.0" y="69" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="22" font-weight="700" fill="#F5F5F7">4</text>
+      <text x="500.0" y="116" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="12" fill="#86868B" letter-spacing="0.2">database engines</text>
+    </g>
+    <g class="rise" style="animation-delay:0.36s">
+      <circle cx="700.0" cy="62" r="30.0" fill="none" stroke="#2C2F36" stroke-width="4"/>
+      <circle class="ring" cx="700.0" cy="62" r="30.0" fill="none" stroke="url(#rg)"
+              stroke-width="4" stroke-linecap="round"
+              transform="rotate(-90 700.0 62)"
+              style="stroke-dasharray:188.5;animation-delay:0.56s;--to:28.3"/>
+      <text x="700.0" y="69" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="22" font-weight="700" fill="#F5F5F7">102</text>
+      <text x="700.0" y="116" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="12" fill="#86868B" letter-spacing="0.2">automated tests</text>
+    </g>
+    <g class="rise" style="animation-delay:0.48s">
+      <circle cx="900.0" cy="62" r="30.0" fill="none" stroke="#2C2F36" stroke-width="4"/>
+      <circle class="ring" cx="900.0" cy="62" r="30.0" fill="none" stroke="url(#rg)"
+              stroke-width="4" stroke-linecap="round"
+              transform="rotate(-90 900.0 62)"
+              style="stroke-dasharray:188.5;animation-delay:0.68s;--to:84.8"/>
+      <text x="900.0" y="69" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="22" font-weight="700" fill="#F5F5F7">18</text>
+      <text x="900.0" y="116" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="12" fill="#86868B" letter-spacing="0.2">db schemas</text>
+    </g>
+</svg>

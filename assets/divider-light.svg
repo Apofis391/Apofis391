@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 16" width="1000" height="16"
+     role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0"    stop-color="#D2D2D7" stop-opacity="0"/>
+      <stop offset="0.5"  stop-color="#D2D2D7"/>
+      <stop offset="1"    stop-color="#D2D2D7" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="spark">
+      <stop offset="0"   stop-color="#0071E3"/>
+      <stop offset="0.4" stop-color="#0071E3" stop-opacity="0.45"/>
+      <stop offset="1"   stop-color="#0071E3" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .trav { animation: trav 6s linear infinite; }
+    @keyframes trav { from { transform: translateX(-120px) } to { transform: translateX(1120px) } }
+    @media (prefers-reduced-motion: reduce) { .trav { animation: none; opacity: 0 } }
+  </style>
+  <rect x="0" y="7.5" width="1000" height="1" fill="url(#base)"/>
+  <g class="trav">
+    <ellipse cx="0" cy="8.0" rx="110" ry="5" fill="url(#spark)"/>
+    <circle cx="0" cy="8.0" r="2.5" fill="#0071E3"/>
+  </g>
+</svg>

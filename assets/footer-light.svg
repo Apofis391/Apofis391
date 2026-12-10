@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 120" width="1000" height="120"
+     role="img" aria-label="Build to understand. Understand to solve.">
+  <title>Build to understand. Understand to solve.</title>
+  <defs>
+    <linearGradient id="wave1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0071E3" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#5E5CE6" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="wave2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#06B6D4" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#0071E3" stop-opacity="0.3"/>
+    </linearGradient>
+    <clipPath id="fclip"><rect width="1000" height="120" rx="18"/></clipPath>
+  </defs>
+  <style>
+    .w1 { animation: slide 14s linear infinite; }
+    .w2 { animation: slide 9s linear infinite reverse; }
+    @keyframes slide { from { transform: translateX(0) } to { transform: translateX(-500px) } }
+    .rise { opacity: 0; animation: rise 1s cubic-bezier(.16,.84,.44,1) .2s forwards; }
+    @keyframes rise { to { opacity: 1 } }
+    @media (prefers-reduced-motion: reduce) {
+      .w1, .w2 { animation: none } .rise { animation: none; opacity: 1 }
+    }
+  </style>
+  <g clip-path="url(#fclip)">
+    <rect width="1000" height="120" fill="#F5F5F7"/>
+    <g class="w1">
+      <path d="M0 86 q125 -26 250 0 t250 0 t250 0 t250 0 t250 0 V120 H0 Z" fill="url(#wave1)"/>
+    </g>
+    <g class="w2">
+      <path d="M0 98 q125 22 250 0 t250 0 t250 0 t250 0 t250 0 V120 H0 Z" fill="url(#wave2)"/>
+    </g>
+    <text class="rise" x="500.0" y="46" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+          font-size="20" font-weight="700" fill="#1D1D1F" letter-spacing="-0.4">
+      Build to understand. Understand to solve.
+    </text>
+    <text class="rise" style="animation-delay:.45s" x="500.0" y="70" text-anchor="middle"
+          font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#86868B">
+      github.com/Apofis391
+    </text>
+    <rect x="0.5" y="0.5" width="999" height="119" rx="18" fill="none" stroke="#D2D2D7"/>
+  </g>
+</svg>

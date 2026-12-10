@@ -1,24 +1,27 @@
-<h1 align="center">Apofis391</h1>
+<div align="center">
 
-<p align="center">
-  <b>Computer Science Engineer · Full Stack Developer</b><br>
-  <sub>Universidad UTE · Pichincha, Ecuador</sub>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+  <img src="./assets/hero-light.svg" width="100%" alt="Apofis391 — Computer Science Engineer · Full Stack Developer · Universidad UTE · Pichincha, Ecuador">
+</picture>
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com/?font=Inter&weight=500&size=18&duration=2800&pause=1200&color=86868B&center=true&vCenter=true&width=560&lines=Business+systems%2C+end+to+end.;Java+%C2%B7+Python+%C2%B7+PHP+%C2%B7+TypeScript;Servers%2C+deployment+and+self-hosted+AI.;Automating+the+boring+parts." alt="Business systems, end to end. Java, Python, PHP, TypeScript. Servers, deployment and self-hosted AI.">
-</p>
+<br><br>
 
-<table align="center">
-  <tr>
-    <td align="center" width="140"><h3>6</h3><sub>systems built</sub></td>
-    <td align="center" width="140"><h3>6</h3><sub>languages</sub></td>
-    <td align="center" width="140"><h3>4</h3><sub>database engines</sub></td>
-    <td align="center" width="140"><h3>102</h3><sub>automated tests<br>in one project</sub></td>
-  </tr>
-</table>
+<img src="https://readme-typing-svg.demolab.com/?font=Inter&weight=500&size=18&duration=2800&pause=1200&color=86868B&center=true&vCenter=true&width=620&lines=Business+systems%2C+end+to+end.;Java+%C2%B7+Python+%C2%B7+PHP+%C2%B7+TypeScript;Servers%2C+deployment+and+self-hosted+AI.;Automating+the+boring+parts." alt="Business systems, end to end. Java, Python, PHP, TypeScript. Servers, deployment and self-hosted AI. Automating the boring parts.">
 
-<br>
+<br><br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark.svg">
+  <img src="./assets/metrics-light.svg" width="100%" alt="6 systems built · 6 languages · 4 database engines · 102 automated tests · 18 database schemas">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg">
+  <img src="./assets/divider-light.svg" width="100%" alt="">
+</picture>
+
+</div>
 
 ### About
 
@@ -36,9 +39,43 @@ I also run my own infrastructure: Windows Server 2022 on Hetzner and a self‑ho
 | **Quality** | Automated tests against the real database, static analysis and CI on every push |
 | **Operations** | Servers, reverse proxies, tunnels, Docker and production checklists |
 
-<br>
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg">
+  <img src="./assets/divider-light.svg" width="100%" alt="">
+</picture>
+</div>
+
+### Experience
+
+Systems delivered for real organizations. Part of this work lives in private repositories and
+organization accounts, so it does not show up as public code — the activity cards further down
+count those private contributions.
+
+| Sector | System | What I was responsible for | Core stack |
+|:--|:--|:--|:--|
+| **Finance** · credit union | FINTEC core system | Database design, backend, Angular frontend, double‑entry accounting, audit, deployment | Java 25 · Spring Boot · Angular · SQL Server |
+| **Human resources** · educational institute | mi_rrhh platform | 11 modules, field‑level encryption, 8 roles, real‑time notifications, CI and 102 tests | Python · Django · SQL Server · Redis · Nginx |
+| **Education** · institute | Intec academic platform | Role‑based dashboards, legacy SQL Server integration, document generation, data migration | Django · React · PHP · PostgreSQL · Docker |
+| **Retail** · sales and inventory | HuecoUIO | Inventory, orders, invoicing with VAT and reporting (team project, Universidad UTE) | Laravel · Vue · Inertia · MySQL |
+| **Hospitality** · hotel | Hotel Oasis | Public site and staff back office on a custom MVC structure | PHP · Tailwind · MySQL |
+| **Infrastructure** · own | Self‑hosted AI and servers | Windows Server 2022 on Hetzner, Cloudflare Tunnel, private LLM API | Ollama · DeepSeek · Cloudflare · Docker |
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg">
+  <img src="./assets/divider-light.svg" width="100%" alt="">
+</picture>
+</div>
 
 ### Stack
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
+  <img src="./assets/stack-light.svg" width="100%" alt="Java, Spring Boot, Python, Django, PHP, Laravel, TypeScript, Angular, React, Vue, Node.js, C#, Tailwind, SQL Server, PostgreSQL, MySQL, Redis, SQLite, Docker, Nginx, Cloudflare, Windows Server 2022, Linux, GitHub Actions, Ollama, DeepSeek">
+</picture>
+</div>
 
 | | |
 |:--|:--|
@@ -50,7 +87,12 @@ I also run my own infrastructure: Windows Server 2022 on Hetzner and a self‑ho
 | **AI** | Ollama · DeepSeek (self‑hosted LLM) |
 | **Tools** | <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=git,github,githubactions,powershell,vscode,idea&theme=dark"><img src="https://skillicons.dev/icons?i=git,github,githubactions,powershell,vscode,idea&theme=light" height="36" alt="Git, GitHub, GitHub Actions, PowerShell, VS Code, IntelliJ IDEA"></picture> |
 
-<br>
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg">
+  <img src="./assets/divider-light.svg" width="100%" alt="">
+</picture>
+</div>
 
 ### Featured Projects
 
@@ -253,9 +295,16 @@ Built on a custom MVC structure: own router, controllers, views and reusable par
 #### Side project
 Tank combat game for Fortnite Creative, scripted in Verse (UEFN).
 
-<br>
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg">
+  <img src="./assets/divider-light.svg" width="100%" alt="">
+</picture>
+</div>
 
 ### GitHub Activity
+
+<p align="center"><sub>Totals include contributions to private repositories and organizations.</sub></p>
 
 <p align="center">
   <picture>
@@ -265,6 +314,17 @@ Tank combat game for Fortnite Creative, scripted in Verse (UEFN).
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./profile-summary-card-output/github_dark/2-most-commit-language.svg">
     <img src="./profile-summary-card-output/github/2-most-commit-language.svg" width="49%" alt="Most used languages by commit">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile-summary-card-output/github_dark/4-productive-time.svg">
+    <img src="./profile-summary-card-output/github/4-productive-time.svg" width="49%" alt="Productive time">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile-summary-card-output/github_dark/1-repos-per-language.svg">
+    <img src="./profile-summary-card-output/github/1-repos-per-language.svg" width="49%" alt="Repositories per language">
   </picture>
 </p>
 
@@ -282,7 +342,12 @@ Tank combat game for Fortnite Creative, scripted in Verse (UEFN).
   </picture>
 </p>
 
-<br>
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg">
+  <img src="./assets/divider-light.svg" width="100%" alt="">
+</picture>
+</div>
 
 ### Currently Learning
 
@@ -293,8 +358,6 @@ Tank combat game for Fortnite Creative, scripted in Verse (UEFN).
   <img src="https://img.shields.io/badge/CI%2FCD-0071E3?style=flat-square&logo=githubactions&logoColor=white" alt="CI/CD">
   <img src="https://img.shields.io/badge/Cybersecurity-0071E3?style=flat-square&logo=letsencrypt&logoColor=white" alt="Cybersecurity">
 </p>
-
-<br>
 
 ### Learning Philosophy
 
@@ -308,11 +371,21 @@ flowchart LR
   B[Build] --> T[Test] --> U[Understand] --> S[Solve] --> B
 ```
 
-<br>
-
 ### Open Source & Collaboration
 
 Open to collaborating on business systems, automation, self‑hosted AI and server infrastructure.
 Issues, ideas and pull requests on my repositories are welcome.
 
-[github.com/Apofis391](https://github.com/Apofis391)
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg">
+  <img src="./assets/footer-light.svg" width="100%" alt="Build to understand. Understand to solve. — github.com/Apofis391">
+</picture>
+
+</div>
+
+<!--
+Animated assets in ./assets are generated by .github/scripts/build-assets.py
+Edit the script, not the SVG files, then run:  python .github/scripts/build-assets.py
+-->
